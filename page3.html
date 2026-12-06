@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Boy ❤️</title>
+    <link rel="stylesheet" href="page3.css">
+</head>
+<body>
+
+    <!-- SCREEN 1: BIRTHDAY CARD -->
+    <section id="introScreen" class="screen">
+        <div class="floating-hearts"></div>
+
+        <h2 class="top-text">POV : MY BOY ♡</h2>
+
+        <div class="birthday-card" id="birthdayCard">
+            <div class="lock-icon">🔒</div>
+
+            <h1>Happy Birthday</h1>
+            <p>to my favourite person ❤️</p>
+
+            <h3>ENTER OUR SECRET CODE TO OPEN</h3>
+
+            <div class="code-boxes">
+                <input class="code-input" maxlength="1" inputmode="numeric">
+                <input class="code-input" maxlength="1" inputmode="numeric">
+                <input class="code-input" maxlength="1" inputmode="numeric">
+                <input class="code-input" maxlength="1" inputmode="numeric">
+            </div>
+
+            <p id="codeMessage"></p>
+        </div>
+    </section>
+
+    <!-- SCREEN 2: LOADING -->
+    <section id="loadingScreen" class="screen hidden">
+        <div class="stars"></div>
+        <h2 id="loadingText"></h2>
+    </section>
+
+    <!-- SCREEN 3: FINAL REVEAL -->
+    <section id="finalScreen" class="screen hidden">
+        <div class="stars"></div>
+
+        <h1>HAPPY BIRTHDAY PRINCE ❤️</h1>
+
+        <p id="tapNextNote">Tap for Next →</p>
+    </section>
+
+    <script src="page3.js"></script>
+    <script src="background-music.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ragul Soniya Love World ❤️</title>
+
+    <!-- WhatsApp / Instagram Link Preview -->
+    <meta property="og:title" content="Ragul Soniya Love World ❤️">
+    <meta property="og:description" content="A special birthday surprise made with love! ❤️">
+    <meta property="og:image" content="https://craftedbysoniya.github.io/bithday-surprise/birthday-preview.png">
+    <meta property="og:url" content="https://craftedbysoniya.github.io/bithday-surprise/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #startScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #4b1028, #8b294f, #32101f);
+        }
+
+        #startButton {
+            padding: 18px 38px;
+            border: 2px solid #fff0f5;
+            border-radius: 50px;
+            background: #fff0f5;
+            color: #800020;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 182, 193, 0.6);
+            transition: transform 0.3s ease;
+        }
+
+        #startButton:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- START SCREEN -->
+    <div id="startScreen">
+        <button id="startButton" type="button">
+            LET'S START ❤️
+        </button>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div id="countdown" style="display: none;">
+        <span class="count-number">3</span>
+    </div>
+
+    <!-- FLOATING EFFECTS -->
+    <div id="effects"></div>
+
+    <!-- BIRTHDAY PAGE -->
+    <section id="birthdayPage" style="display: none;">
+
+        <!-- INITIAL CAKE SCREEN -->
+        <div id="cakeSection">
+
+            <p class="subtitle">
+                Thangoo, You Have a Surprise! 💗
+            </p>
+
+            <div id="cake" title="Touch the cake">
+                🎂
+            </div>
+
+            <p class="instruction">
+                Touch the cake to reveal your surprise!
+            </p>
+
+        </div>
+
+        <!-- BIRTHDAY WISHES -->
+        <div id="message">
+
+            <div class="top-lines">
+                <p>Aayiram pookkal malarthalum.....</p>
+                <p>Un sirippuku eedu illai !!</p>
+            </div>
+
+            <div class="birthday-title">
+                <h1>
+                    <span class="happy">Happy</span>
+                    <span class="birthday">Birthday</span>
+                </h1>
+
+                <h2>
+                    Thangooo!
+                    <span class="big-heart">❤️</span>
+                </h2>
+            </div>
+
+            <p class="caption">
+                UNAKU ETHU PUDIKUM 💗
+            </p>
+
+            <button id="enterButton">
+                ENTER INTO RAGUL SONIYA LOVE WORLD ✨
+            </button>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+    <script src="background-music.js"></script>
+
+</body>
+</html>

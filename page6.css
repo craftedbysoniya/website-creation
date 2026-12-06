@@ -1,0 +1,451 @@
+﻿
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5eadb;
+    color: #54212c;
+    overflow: hidden;
+}
+
+.scene {
+    width: 100%;
+    min-height: 100vh;
+    display: none;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 45px 20px;
+    background: #f5eadb;
+    overflow-y: auto;
+}
+
+.scene.active {
+    display: flex;
+    animation: sceneFade 0.8s ease;
+}
+
+@keyframes sceneFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.scene h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-style: italic;
+    margin-bottom: 12px;
+    color: #672638;
+}
+
+.scene > p {
+    font-size: 16px;
+    color: #76515a;
+    margin-bottom: 28px;
+}
+
+.zigzag-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background:
+        linear-gradient(135deg, transparent 50%, #272020 50%) 0 0 / 18px 18px,
+        linear-gradient(225deg, transparent 50%, #272020 50%) 0 0 / 18px 18px;
+}
+
+/* OUR MOVIE */
+
+
+.movie-frame {
+    width: fit-content;
+    max-width: 94vw;
+    height: auto;
+    max-height: 68vh;
+    border: 8px solid #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.movie-frame img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    object-position: center;
+    filter: none;
+}
+
+
+/* MAKE A WISH */
+
+.cake-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.birthday-message {
+    color: #78263a;
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-style: italic;
+    margin-bottom: 95px;
+}
+
+.cake {
+    width: 280px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cake-top {
+    width: 250px;
+    height: 65px;
+    background: #682137;
+    border-radius: 50% 50% 12px 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.cake-middle {
+    width: 250px;
+    height: 55px;
+    background: #8b3047;
+    border-radius: 0 0 15px 15px;
+    margin-top: -5px;
+}
+
+.cake-bottom {
+    width: 280px;
+    height: 35px;
+    background: #4a1729;
+    border-radius: 0 0 18px 18px;
+    margin-top: -3px;
+}
+
+.candles {
+    position: absolute;
+    z-index: 4;
+    top: -75px;
+    width: 220px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.candle {
+    width: 15px;
+    height: 65px;
+    border: none;
+    border-radius: 5px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff1dc,
+        #fff1dc 6px,
+        #dca6a0 6px,
+        #dca6a0 12px
+    );
+    position: relative;
+    cursor: pointer;
+}
+
+.flame {
+    position: absolute;
+    width: 15px;
+    height: 23px;
+    background: #ffb52e;
+    border-radius: 50% 50% 50% 0;
+    top: -25px;
+    left: 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 15px #ffae24;
+    animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: rotate(-45deg) scale(1); }
+    to { transform: rotate(-40deg) scale(0.85); }
+}
+
+.candle.blown .flame {
+    display: none;
+}
+
+.instruction {
+    margin-top: 35px;
+    font-size: 15px;
+    color: #80515d;
+}
+
+/* ONE LAST SURPRISE */
+
+.cat-sticker {
+    font-size: 110px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.cat-accessories {
+    font-size: 35px;
+    position: absolute;
+    bottom: 5px;
+    right: -55px;
+    white-space: nowrap;
+}
+
+#nameInput {
+    width: min(85%, 320px);
+    padding: 15px;
+    border: 2px solid #bd8991;
+    border-radius: 12px;
+    outline: none;
+    background: white;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+#unlockButton,
+#closeDreamButton {
+    border: none;
+    background: #70283c;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#unlockButton:hover,
+#closeDreamButton:hover {
+    background: #9a4259;
+    transform: scale(1.05);
+}
+
+#nameMessage {
+    margin-top: 15px;
+    color: #9b3049;
+}
+
+/* DREAM CARDS */
+
+.dream-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.dream-card {
+    width: 180px;
+    height: 220px;
+    border: none;
+    border-radius: 22px;
+    background: #70283c;
+    color: white;
+    font-size: 65px;
+    cursor: pointer;
+    box-shadow: 0 12px 25px rgba(65, 20, 35, 0.2);
+    transition: 0.3s;
+}
+
+.dream-card:hover {
+    transform: translateY(-10px) scale(1.04);
+    background: #8c354d;
+}
+
+.dream-card.opened {
+    background: #a75b70;
+    box-shadow: 0 0 25px rgba(112, 40, 60, 0.4);
+}
+
+.dream-instruction {
+    margin-top: 25px;
+}
+
+/* DREAM POPUP */
+
+.dream-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 15, 20, 0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.dream-popup.show {
+    display: flex;
+    animation: sceneFade 0.4s ease;
+}
+
+.popup-card {
+    width: min(90%, 420px);
+    background: white;
+    border-radius: 20px;
+    padding: 40px 28px;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.popup-card h2 {
+    font-family: Georgia, serif;
+    color: #70283c;
+    margin-bottom: 18px;
+}
+
+.popup-card p {
+    color: #6b5057;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.close-popup {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: transparent;
+    color: #70283c;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* FINAL LOVE LETTER */
+
+#letterScene {
+    justify-content: flex-start;
+    padding-top: 45px;
+    padding-bottom: 35px;
+}
+
+.final-letter {
+    width: min(92vw, 720px);
+    max-height: 72vh;
+    overflow-y: auto;
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 34px,
+            #ead9d2 35px
+        ),
+        #fffaf2;
+    border: 1px solid #e7cfc4;
+    border-radius: 12px;
+    padding: 35px 42px;
+    text-align: left;
+    box-shadow: 0 12px 35px rgba(75, 23, 43, 0.16);
+    position: relative;
+    color: #603b43;
+}
+
+.letter-decoration {
+    text-align: center;
+    color: #a64d63;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.final-letter h2 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #70283c;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.final-letter p {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 2.1;
+    margin-bottom: 16px;
+}
+
+.final-letter .letter-highlight {
+    text-align: center;
+    font-style: italic;
+    color: #8a4054;
+}
+
+.final-letter .letter-love {
+    text-align: center;
+    font-weight: bold;
+    color: #70283c;
+}
+
+.final-letter .letter-ending {
+    font-size: 21px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.forever {
+    text-align: right;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    color: #9b4059;
+    padding-top: 8px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .movie-frame {
+        width: 95vw;
+        height: 65vh;
+    }
+
+    .dream-container {
+        gap: 15px;
+    }
+
+    .dream-card {
+        width: 125px;
+        height: 160px;
+        font-size: 48px;
+    }
+
+    .cat-sticker {
+        font-size: 85px;
+    }
+
+    .cat-accessories {
+        font-size: 28px;
+    }
+
+    .final-letter {
+        padding: 25px 20px;
+        max-height: 68vh;
+    }
+
+    .final-letter p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .birthday-message {
+        margin-bottom: 85px;
+    }
+}

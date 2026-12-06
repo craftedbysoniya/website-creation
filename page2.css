@@ -1,0 +1,224 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #160716;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HEART INTRO SCREEN */
+
+#heartScene {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: radial-gradient(circle, #45102d, #100819 75%);
+    z-index: 5;
+}
+
+.bow {
+    position: absolute;
+    left: 15%;
+    top: 45%;
+    font-size: 75px;
+    transform: rotate(-25deg);
+    filter: drop-shadow(0 0 15px #ff4b80);
+}
+
+.heart-target {
+    font-size: 90px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 22px #ff1744);
+    animation: heartBeat 1.2s infinite;
+    z-index: 2;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.heart-instruction {
+    margin-top: 35px;
+    font-size: 18px;
+    color: #ffb6d0;
+    text-align: center;
+    text-shadow: 0 0 12px #ff397e;
+}
+
+/* FLYING ARROW */
+
+.flying-arrow {
+    position: fixed;
+    width: 65px;
+    height: 5px;
+    background: linear-gradient(to right, #ffd166, #fff2b0);
+    border-radius: 10px;
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+    box-shadow: 0 0 12px #ffd166;
+}
+
+.flying-arrow::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    top: -7px;
+    border-left: 15px solid #ffd166;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+}
+
+/* RED TRANSITION */
+
+#redTransition {
+    position: fixed;
+    inset: 0;
+    background: #c90032;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* LOVE SCREEN */
+
+#loveScene {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #570d30,
+            #21091d 70%,
+            #100819
+        );
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+}
+
+/* CENTER LOVE TITLE */
+
+#loveTitle {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 95%;
+    text-align: center;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 7vw, 100px);
+    font-weight: normal;
+    line-height: 1.3;
+
+    color: #ff8ab8;
+
+    text-shadow:
+        0 0 10px #ff397e,
+        0 0 25px #ff1768,
+        0 0 45px #ff1768;
+
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* SPECIAL MESSAGE */
+
+.love-message {
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+    opacity: 0;
+}
+
+.love-message p {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(25px, 3.5vw, 43px);
+    font-weight: 600;
+    line-height: 1.7;
+    color: #ffe0ec;
+    margin: 25px 0;
+
+    text-shadow:
+        0 0 10px #ff6c9d,
+        0 0 25px #ff397e;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .bow {
+        left: 7%;
+        font-size: 55px;
+    }
+
+    .heart-target {
+        font-size: 75px;
+    }
+
+    .heart-instruction {
+        font-size: 15px;
+        padding: 0 15px;
+    }
+
+    #loveTitle {
+        font-size: clamp(38px, 10vw, 60px);
+        padding: 0 10px;
+    }
+
+    .love-message p {
+        font-size: clamp(23px, 6vw, 30px);
+        line-height: 1.6;
+        margin: 22px 0;
+    }
+}
+
+/* TAP FOR NEXT NOTE */
+
+#tapNextNote {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    color: #ffb6d0;
+    opacity: 0;
+    text-shadow: 0 0 10px #ff397e;
+    transition: opacity 0.5s ease;
+    pointer-events: auto;
+}
+
+#tapNextNote.show {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    #tapNextNote {
+        bottom: 22px;
+        font-size: 12px;
+    }
+}
