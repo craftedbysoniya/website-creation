@@ -1,0 +1,207 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Special World â¤ï¸</title>
+    <link rel="stylesheet" href="page5.css">
+</head>
+<body>
+
+    <!-- MUSIC PLAYER -->
+    <section id="musicSection" class="music-section active">
+        <h1>Our Music ðŸŽµ</h1>
+
+        <div class="music-player">
+            <div class="album-disc" id="albumDisc">
+                <div class="album-center">â¤ï¸</div>
+            </div>
+
+            <h2 id="songTitle">Kadhal Kanave</h2>
+            <p id="artistName">Pradeep Kumar, Kalyani Nair</p>
+            <p class="movie-name">Mundasupatti (2014)</p>
+
+            <div class="music-progress">
+                <span id="currentTime">0:00</span>
+                <input type="range" id="progressBar" value="0" min="0" max="100">
+                <span id="duration">0:00</span>
+            </div>
+
+            <div class="music-controls">
+                <button id="previousSong">â®</button>
+                <button id="playPause">â–¶</button>
+                <button id="nextSong">â­</button>
+            </div>
+
+            <div class="equalizer" id="equalizer">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div id="lyricsContainer" class="lyrics-container">
+                <p id="currentLyric">Our special song â¤ï¸</p>
+            </div>
+
+            <audio id="birthdaySong" src="kadhal-kanave.mp3.aac"></audio>
+        </div>
+
+        <button id="continueToStory">Continue â¤ï¸</button>
+    </section>
+
+
+    <!-- OUR STORY -->
+    <section id="storySection" class="story-section">
+
+        <h1>Our Story</h1>
+        <p class="section-subtitle">A journey worth remembering âœ¨</p>
+
+        <div class="timeline">
+
+            <div class="timeline-card">
+                <span>â¤ï¸</span>
+                <h2>First Meeting</h2>
+                <p>
+                    december 8 unoda birthday ku enaku chocolate
+                    kudutha that day is very special to mee
+                    intha day va namma anniversary ah celebrate pannalam
+                </p>
+            </div>
+
+            <div class="timeline-card">
+                <span>ðŸ“¸</span>
+                <h2>Best Memories</h2>
+                <p>
+                    unkuda spend pandra ovvoru minutes spcl memories
+                </p>
+            </div>
+
+            <div class="timeline-card">
+                <span>âœ¨</span>
+                <h2>Today</h2>
+                <p>
+                    we are together I love u so much bby
+                </p>
+            </div>
+
+        </div>
+
+        <button id="continueToConstellation">Continue â¤ï¸</button>
+    </section>
+
+
+    <!-- OUR CONSTELLATION -->
+    <section id="constellationSection" class="constellation-section">
+
+        <h1>Our Constellation</h1>
+        <p>Click the three stars to unlock memories â­</p>
+
+        <div id="constellationArea" class="constellation-area">
+
+            <div class="background-stars">
+                <span>âœ¦</span><span>Â·</span><span>âœ§</span>
+                <span>Â·</span><span>âœ¦</span><span>Â·</span>
+                <span>âœ§</span><span>Â·</span><span>âœ¦</span>
+                <span>Â·</span><span>âœ§</span><span>Â·</span>
+                <span>âœ¦</span><span>Â·</span><span>âœ§</span>
+                <span>Â·</span><span>âœ¦</span><span>Â·</span>
+                <span>âœ§</span><span>Â·</span><span>âœ¦</span>
+                <span>Â·</span><span>âœ§</span><span>Â·</span>
+                <span>âœ¦</span><span>Â·</span><span>âœ§</span>
+                <span>Â·</span><span>âœ¦</span><span>Â·</span>
+            </div>
+
+            <div class="star-line"></div>
+
+            <button class="memory-star" data-star="0">â˜…</button>
+            <button class="memory-star" data-star="1">â˜…</button>
+            <button class="memory-star" data-star="2">â˜…</button>
+
+        </div>
+
+        <p id="constellationMessage"></p>
+    </section>
+
+
+    <!-- MYSTERY GIFTS -->
+    <section id="giftsSection" class="gifts-section">
+
+        <h1>Mystery Gifts</h1>
+        <p>Find all hidden gifts ðŸŽ</p>
+
+        <h2 id="giftCounter">0/5 gifts found</h2>
+
+        <div id="giftContainer" class="gift-container">
+            <button class="gift-box" data-gift="0">ðŸŽ</button>
+            <button class="gift-box" data-gift="1">ðŸ’</button>
+            <button class="gift-box" data-gift="2">ðŸŽ€</button>
+            <button class="gift-box" data-gift="3">ðŸ’Ž</button>
+            <button class="gift-box" data-gift="4">ðŸŒ¹</button>
+        </div>
+
+        <!-- GIFT POPUP -->
+        <div id="giftPopup" class="gift-popup">
+
+            <div class="gift-message-card">
+
+                <button id="closeGift" class="close-btn" type="button">Ã—</button>
+
+                <p id="giftMessage"></p>
+
+                <button id="closeGiftBottom" class="close-bottom-btn" type="button">
+                    Close
+                </button>
+
+            </div>
+        </div>
+
+        <div id="allGiftsFound" class="all-gifts-found">
+
+            <h2>All Mystery Gifts Found âœ¨</h2>
+
+            <button id="openFinalSurprise">
+                Open Final Surprise
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- BIRTHDAY MESSAGE -->
+    <section id="birthdayMessageSection" class="birthday-message-section">
+
+        <h1>Happy Birthday babyy â¤ï¸</h1>
+
+        <p id="birthdayTapNote">Tap for Next â†’</p>
+
+    </section>
+
+
+    <!-- HEART COLLECTION GAME -->
+    <section id="heartGameSection" class="heart-game-section">
+
+        <h1>Collect 10 hearts to unlock a secret â¤ï¸</h1>
+
+        <button id="startGame">Start Game â¤ï¸</button>
+
+        <h2 id="heartCounter">0/10 hearts</h2>
+
+        <div id="heartGameArea" class="heart-game-area"></div>
+
+        <div id="secretUnlocked" class="secret-unlocked">
+            <h2>Secret Memory Unlocked! â¤ï¸</h2>
+        </div>
+
+    </section>
+
+
+    <script src="page5.js"></script>
+    <script src="background-music.js"></script>
+
+</body>
+</html>
+
